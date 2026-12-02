@@ -1,0 +1,26 @@
+Evaluation references
+=====================
+
+The source-based evaluation protocol follows IVIF_ZOO, maintained by its
+original authors: https://github.com/RollingPlain/IVIF_ZOO
+Revision: 042225a8f93a10581fbfb20528f60d7b3e02e5f0
+
+The pinned revision does not include a repository license. This release does
+not redistribute its source files or grant rights to them. reference.py
+downloads four checksum-verified files from the original publisher to the
+user's local cache for evaluation. Consult the original authors for usage
+and redistribution terms. An existing matching directory can be supplied
+through --reference-dir, together with --offline.
+
+Qy uses an independent implementation of the Gaussian/valid-window convention
+documented by the MFIF evaluation reference:
+https://github.com/yuliu316316/MFIF/blob/267c081b8f3dd29cc62284463ca1cd16dc9b352a/evaluation/objective_metrics/metricYang.m
+The older IVIF_ZOO Qy implementation is not used.
+
+PI is provided by pyiqa 0.1.13 (Apache-2.0):
+https://github.com/chaofengc/IQA-PyTorch
+LPIPS is provided by the official lpips package (BSD-2-Clause):
+https://github.com/richzhang/PerceptualSimilarity
+Their model weights are obtained through the respective packages and are not
+relicensed by this release. pi_acceleration.py wraps the installed pyiqa
+functions without changing their equations, precision, models or input data.

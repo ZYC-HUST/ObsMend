@@ -1,0 +1,9 @@
+# Install after requirements.txt.
+pyiqa==0.1.13
+scipy==1.12.0
+numba==0.60.0
+llvmlite==0.43.0
+timm==0.9.16
+einops==0.7.0
+transformers==4.37.2
+accelerate==0.28.0
