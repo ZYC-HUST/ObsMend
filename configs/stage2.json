@@ -1,0 +1,115 @@
+{
+  "train_root": "${DATA_ROOT}/train/MFIF",
+  "val_root": "${DATA_ROOT}/val/MFIF",
+  "seed": 20261119,
+  "dropout": 0.1,
+  "expected_world_size": 4,
+  "batch_per_gpu": 2,
+  "accumulation": 4,
+  "workers": 2,
+  "cpu_threads": 2,
+  "train_limit": 0,
+  "monitor_count": 64,
+  "ddim_steps": 5,
+  "precision": "bf16",
+  "architecture": "detail_recovery_v31",
+  "initialization": "random",
+  "sampling_protocol": "mfif_terminal1_sourceLF16_v1",
+  "sampling_precision": "bf16",
+  "model_options": {
+    "backbone": {
+      "version": 31,
+      "points": [
+        "E2",
+        "E4",
+        "M8",
+        "D4",
+        "D2"
+      ],
+      "structure_attention": "window",
+      "appearance": true,
+      "structure": true,
+      "rgb_bypass": true,
+      "source_residual_blocks": 1,
+      "source_residual_scale": 0.1,
+      "statistics_windows": {
+        "2": 7,
+        "4": 15,
+        "8": 31
+      },
+      "source_mode": "separate"
+    },
+    "detail": {
+      "version": 1,
+      "widths": [
+        40,
+        80,
+        120
+      ],
+      "blocks": 2,
+      "match_channels": 24,
+      "temperature": 0.2,
+      "max_residual": 0.5,
+      "variant": "reliable_difference",
+      "use_reliability": true,
+      "use_matching": true,
+      "use_difference": true,
+      "rgb_source_path": true,
+      "rgb_residual_limit": 0.05
+    }
+  },
+  "ema_decay": 0.999,
+  "eval_seeds": [
+    3407
+  ],
+  "detail_sample_seeds": [
+    3407
+  ],
+  "initial_eval": false,
+  "log_every": 25,
+  "eval_every": 500,
+  "checkpoint_every": 1000,
+  "full_eval_every": 0,
+  "snapshot_every": 0,
+  "top_k": 3,
+  "final_full_validation": false,
+  "training_stage": "detail",
+  "output": "${PROJECT_ROOT}/runs/stage2",
+  "max_steps": 20000,
+  "lr_schedule": {
+    "start_lr": 5e-05,
+    "peak_lr": 0.0001,
+    "min_lr": 1e-06,
+    "warmup_updates": 1000,
+    "warmup_block": 1
+  },
+  "backbone_loss": {
+    "version": 1,
+    "aux_start": 5000,
+    "aux_ramp": 0,
+    "ssim_range": "zero_one",
+    "epsilon_weight": 100.0,
+    "color_weight": 100.0,
+    "image_weight": 5.0,
+    "ssim_weight": 5.0,
+    "lpips_weight": 10.0,
+    "lf_weight": 0.0
+  },
+  "detail_loss": {
+    "version": 1,
+    "pixel_loss": "charbonnier",
+    "charbonnier_epsilon": 0.001,
+    "pixel_weight": 1.0,
+    "gradient_weight": 0.1,
+    "laplacian_weight": 0.05,
+    "reliability_weight": 0.05,
+    "reliability_tau": 0.03,
+    "reliability_window": 7,
+    "reliability_gradient_weight": 0.5,
+    "mse_weight": 7.5,
+    "delta_lf_weight": 0
+  },
+  "backbone_weights": "online",
+  "backbone_checkpoint": "${PROJECT_ROOT}/checkpoints/backbone.pt",
+  "backbone_checkpoint_sha256": "e1dfba8c77bede8bbeb1adbe099c273f6841740a0cad0338c64a4743dd471a63"
+}

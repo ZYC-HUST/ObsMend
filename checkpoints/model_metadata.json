@@ -1,0 +1,25 @@
+{
+  "architecture": "ObsMend",
+  "learnable_parameters": 112916818,
+  "fixed_sinusoidal_table_parameters": 128000,
+  "stage1_trainable_parameters": 110061691,
+  "stage2_trainable_parameters": 2855127,
+  "checkpoints": [
+    {
+      "file": "backbone.pt",
+      "sha256": "e1dfba8c77bede8bbeb1adbe099c273f6841740a0cad0338c64a4743dd471a63",
+      "bytes": 452468071,
+      "training_stage": "backbone",
+      "step": 83000,
+      "weights": "online"
+    },
+    {
+      "file": "obsmend.pt",
+      "sha256": "9c02d3c6970fb45d8b23de4c164a9c1c6dca339b5f91f837a7e586739e318dd2",
+      "bytes": 452466516,
+      "training_stage": "detail",
+      "step": 15500,
+      "weights": "online"
+    }
+  ]
+}

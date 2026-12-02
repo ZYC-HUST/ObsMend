@@ -1,0 +1,77 @@
+{
+  "protocol": "obsmend_paper_v1",
+  "datasets": {
+    "Lytro": {
+      "pairs": 20,
+      "ground_truth": false,
+      "metrics": [
+        "MI",
+        "Qcb",
+        "Qabf",
+        "Qy",
+        "VIF",
+        "PI"
+      ]
+    },
+    "MFFW": {
+      "pairs": 13,
+      "ground_truth": false,
+      "metrics": [
+        "MI",
+        "Qcb",
+        "Qabf",
+        "Qy",
+        "VIF",
+        "PI"
+      ],
+      "selection": "Fixed 13-pair subset in manifest.jsonl"
+    },
+    "MFI-WHU": {
+      "pairs": 120,
+      "ground_truth": true,
+      "metrics": [
+        "MI",
+        "Qcb",
+        "Qabf",
+        "PSNR_GT_RGB",
+        "SSIM_GT_RGB",
+        "LPIPS_ALEX_GT_RGB"
+      ]
+    },
+    "RealMFF": {
+      "pairs": 710,
+      "ground_truth": true,
+      "metrics": [
+        "MI",
+        "Qcb",
+        "Qabf",
+        "PSNR_GT_RGB",
+        "SSIM_GT_RGB",
+        "LPIPS_ALEX_GT_RGB"
+      ]
+    }
+  },
+  "input": "Saved images at native resolution. PIL luminance for source-reference metrics; original RGB for paper GT metrics.",
+  "border_crop": {
+    "statistical": 0,
+    "GT": 0,
+    "PI": 4
+  },
+  "qy": "Independent FP64 Gaussian/valid Yang Qy; 7x7 sigma1.5, C1=C2=2e-16, source-similarity threshold0.75.",
+  "ssim": "Pinned IVIF_ZOO SSIM, valid 11x11 sigma1.5 Gaussian, data_range255; RGB mean over channels.",
+  "psnr": "FP64 RGB MSE/255^2, per-image PSNR then dataset mean.",
+  "lpips": "Official lpips v0.1 AlexNet with calibrated linear weights; RGB [-1,1].",
+  "pi": "pyiqa0.1.13 PIRM PI, CPU, YCbCr, crop4.",
+  "aggregation": "Arithmetic mean and population std within each dataset; errors saved as null and invalidate the complete metric mean.",
+  "direction": {
+    "MI": "max",
+    "Qcb": "max",
+    "Qabf": "max",
+    "Qy": "max",
+    "VIF": "max",
+    "PI": "min",
+    "PSNR_GT_RGB": "max",
+    "SSIM_GT_RGB": "max",
+    "LPIPS_ALEX_GT_RGB": "min"
+  }
+}

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.cache/
+.DS_Store
+third_party/
+runs/
+outputs/
+results/
+predictions/
+data/train/
+data/val/
+*.log
+*.tmp
+*.swp
+
+# Reconstructed checkpoint files are generated from the committed parts.
+checkpoints/*.pt
